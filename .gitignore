@@ -2,3 +2,5 @@ node_modules/
 dist/
 .angular/
 *.zip
+src/environments/environment.prod.ts
+.vscode/
