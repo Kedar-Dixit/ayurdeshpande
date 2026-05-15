@@ -1,0 +1,21 @@
+.app-container {
+  height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    width: 15%;
+    height: 100vh;
+    background-image: url("../assets/images/processed_tree.png"),
+        linear-gradient(#124e16);
+    background-size: 110% auto, cover;
+    background-repeat: no-repeat;
+    background-position: left bottom, center;
+        /* position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0; */
+}

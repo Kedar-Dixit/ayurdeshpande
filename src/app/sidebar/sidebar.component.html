@@ -1,0 +1,33 @@
+<img src="../../assets/images/deshpande_ayurved_clinic_logo.png" class="logoImg" *ngIf="!loggedIn">
+
+<p *ngIf="!loggedIn">Holistic Healing with Ayurveda</p>
+
+<mat-nav-list [disableRipple]="true" *ngIf="loggedIn">
+    <div>
+        <a mat-list-item class="center-anchor" routerLink="/dashboard"><mat-icon class="icon">home</mat-icon>Dashboard</a>
+    </div>
+    <div>
+        <a mat-list-item class="center-anchor" routerLink="/addpatient"><mat-icon class="icon">add</mat-icon>Add Patient</a>
+    </div>
+    <div>
+        <a mat-list-item class="center-anchor" routerLink="/patientlist"><mat-icon class="icon">list alt</mat-icon>Patient List</a>
+    </div>
+</mat-nav-list>
+
+<!-- <mat-nav-list>
+    <div>
+        <a mat-list-item class="center-anchor" routerLink="/addpatient"><mat-icon>person add</mat-icon>Add Patient</a>
+    </div>
+</mat-nav-list>
+
+<mat-nav-list>
+    <div>
+        <a mat-list-item class="center-anchor" routerLink="/patientlist"><mat-icon>list alt</mat-icon>Dashboard</a>
+    </div>
+</mat-nav-list> -->
+
+<!-- <mat-nav-list>
+    <div>
+        <a mat-list-item class="center-anchor" routerLink="/reports"><mat-icon>lab profile</mat-icon>Reports</a>
+    </div> -->
+<!-- </mat-nav-list> -->

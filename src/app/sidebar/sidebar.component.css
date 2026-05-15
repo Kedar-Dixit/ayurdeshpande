@@ -1,0 +1,40 @@
+a {
+    text-decoration: none;
+}
+
+div {
+    height: 50px;
+}
+
+div:hover {
+    background-color: #f5f5dcd7;
+    transition: 550ms;
+    margin: 0px;
+}
+
+a:hover {
+    color: #000000;
+}
+
+.center-anchor {
+    display: flex !important;
+    justify-content: center;
+    width: 100%;
+    color: white;
+}
+
+.logoImg {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+p {
+    margin-top: 40px;
+    color: white;
+}
+
+.icon {
+    margin-right: 5px;
+}

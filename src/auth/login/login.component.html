@@ -1,0 +1,80 @@
+<div class="container">
+    <div class="text">
+        <p style="margin-top: 50px;font-size: x-large;font-weight: bolder;">Doctor Login</p>
+        <p style="margin-top: 10px;font-size: large;font-weight: bolder;">Please Login to your account</p>
+    </div>
+
+    <!-- <mat-card class="card"> -->
+    <mat-card class="card">
+        <div class="form-container">
+            <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+                <mat-form-field appearance="outline">
+                    <mat-label>{{loginMode=='email' ? 'Email' : 'Phone'}}</mat-label>
+                    <!-- Prefix container for both toggle buttons -->
+                    <div matPrefix style="display: flex; align-items: center;">
+                        <button type="button" mat-icon-button (click)="setMode('email')">
+                            <mat-icon>email</mat-icon>
+                        </button> |
+                        <button type="button" mat-icon-button (click)="setMode('tel')">
+                            <mat-icon>phone</mat-icon>
+                        </button>
+                        <span style="margin-right: 8px; border-right: 1px solid #ccc; height: 24px;"></span>
+                    </div>
+
+                    <!-- Dynamic input type based on mode -->
+                    <input matInput [appPhoneMask]="loginMode=='tel'" [modeChanged]="modeChanged"
+                        [type]="loginMode=='email' ? 'email' : 'tel'" [name]="loginMode=='email' ? 'email' : 'tel'"
+                        [(ngModel)]="loginMode=='email' ? loginFormModel.email : loginFormModel.tel"
+                        #textField="ngModel" #emailortel [email]="loginMode=='email'"
+                        [minlength]="loginMode=='tel'? 10 : ''" [maxlength]="loginMode=='tel'? 10 : ''"
+                        (paste)="$event.preventDefault()" (drop)="$event.preventDefault()" required>
+
+                    <mat-error *ngIf="textField.errors?.['email'] || textField.errors?.['required'] || textField.errors?.['minlength'] || (textField.invalid && (textField.touched ||
+                            textField.dirty))">
+                        <span *ngIf="textField.errors?.['email']" style="margin-right:5px">Invalid email
+                            format.</span>
+                        <span
+                            *ngIf="textField.invalid || textField.touched || textField.dirty || textField.errors?.['required'] || textField.errors?.['minlength']">
+                            Please enter a valid value.</span>
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Enter your password</mat-label>
+                    <mat-icon matPrefix class="icon-align">lock</mat-icon>
+                    <input matInput [type]="hide ? 'password' : 'text'" name="password"
+                        [(ngModel)]="loginFormModel.password" #password="ngModel" (paste)="$event.preventDefault()"
+                        (drop)="$event.preventDefault()" required>
+                    <button mat-icon-button matSuffix type='button' (click)="hide = !hide"
+                        *ngIf="password.value">
+                        <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+                    <mat-error *ngIf="password.errors?.['required']">
+                        Please enter a value.
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-card-actions>
+                    <div class="cardActionBtns">
+                        <div style="width: 100%;margin-right: 5px;">
+                            <button mat-button class="btn-success">
+                                <mat-icon style="padding-right: 10px;">login</mat-icon>Sign-In
+                            </button>
+                        </div>
+                        <div style="width: 100%;">
+                            <button mat-raised-button color="primary" class="btn-primary" type="button"
+                                (click)="routerToRegister()">
+                                <mat-icon style="padding-right: 10px;">assignment ind</mat-icon>Sign-Up
+                            </button>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <a routerLink="/forgotpassword" style="text-decoration: none; color: black;">Forgot Password
+                            ?</a>
+                    </div>
+                </mat-card-actions>
+            </form>
+        </div>
+    </mat-card>
+    <!-- </mat-card> -->
+</div>

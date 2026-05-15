@@ -1,0 +1,215 @@
+<div class="container">
+    <div class="containerTxt">
+        <p style="margin-top: 50px; font-size: x-large; font-weight: bolder;">Doctor Registration</p>
+        <p style="margin-top: 10px;font-size: large;font-weight: bolder;">Please fill out the form below to create your
+            account.</p>
+    </div>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <mat-card class="card">
+            <mat-card-header>
+                <mat-card-title>Basic Information</mat-card-title>
+            </mat-card-header>
+
+            <hr style="margin-bottom: 15px; color: black;">
+
+            <mat-card-content>
+                <div class="form-group" formGroupName="basicInformation">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Full Name</mat-label>
+                        <mat-icon matPrefix class="icon-align">person</mat-icon>
+                        <input matInput type="text" formControlName="fullName">
+                        <mat-error *ngIf="basicInformation.get('fullName')?.hasError('required')">Full Name is required.
+                        </mat-error>
+
+                        <mat-error *ngIf="basicInformation.get('fullName')?.hasError('pattern')">
+                            Please enter valid Full Name.
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Mobile Number</mat-label>
+                        <mat-icon matPrefix class="icon-align">phone</mat-icon>
+                        <input matInput type="tel" formControlName="mobileNumber" [appPhoneMask]="true" maxlength="10">
+                        <mat-error *ngIf="basicInformation.get('mobileNumber')?.hasError('required')">
+                            Mobile Number is required. </mat-error>
+                        <mat-error
+                            *ngIf="basicInformation.get('mobileNumber')?.hasError('maxlength') || basicInformation.get('mobileNumber')?.hasError('minlength')">
+                            Please enter 10 digit Mobile Number.
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Email Address</mat-label>
+                        <mat-icon matPrefix class="icon-align">mail</mat-icon>
+                        <input matInput type="text" formControlName="email">
+                        <mat-error *ngIf="basicInformation.get('email')?.hasError('required')">
+                            Email Address is required.
+                        </mat-error>
+
+                        <mat-error *ngIf="basicInformation.get('email')?.hasError('email')">
+                            Please enter valid Email Address.
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Password</mat-label>
+                        <mat-icon matPrefix class="icon-align">lock</mat-icon>
+                        <input matInput [type]="passwordInputType ? 'password' : 'text'" formControlName="password"
+                            (paste)="$event.preventDefault()" (drop)="$event.preventDefault()">
+                        <button mat-icon-button matSuffix type='button' class="square-icon-btn"
+                            *ngIf="basicInformation.get('password')?.value"
+                            [ngClass]="{'valid-border': basicInformation.get('password')?.valid, 'invalid-border': basicInformation.get('password')?.invalid}"
+                            (click)=" passwordInputType=!passwordInputType">
+                            <mat-icon>{{passwordInputType ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                        <mat-error *ngIf="basicInformation.get('password')?.hasError('required')">
+                            Password is required.
+                        </mat-error>
+
+                        <mat-error *ngIf="basicInformation.get('password')?.hasError('minlength')">
+                            Password must be atleast 10 character long.
+                        </mat-error>
+
+                        <mat-error *ngIf="basicInformation.get('password')?.hasError('pattern')">
+                            Password must include atleast a capital letter, a number, and a special character
+                            (!@#$%^&*).
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Confirm Password</mat-label>
+                        <mat-icon matPrefix class="icon-align">lock</mat-icon>
+                        <input matInput [type]="confirmPasswordInputType ? 'password' : 'text'"
+                            formControlName="confirmPassword" (paste)="$event.preventDefault()"
+                            (drop)="$event.preventDefault()">
+
+                        <button mat-icon-button matSuffix type='button' class="square-icon-btn"
+                            *ngIf="basicInformation.get('confirmPassword')?.value"
+                            [style.border-color]="basicInformation.get('confirmPassword')?.hasError('passwordMismatch') ? 'red' : basicInformation.get('confirmPassword')?.valid ? 'green': ''"
+                            (click)="confirmPasswordInputType=!confirmPasswordInputType">
+                            <mat-icon>{{confirmPasswordInputType ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+
+                        <mat-error *ngIf="basicInformation.get('confirmPassword')?.hasError('required')">
+                            Confirm Password is required.
+                        </mat-error>
+
+                        <mat-error *ngIf="basicInformation.get('confirmPassword')?.hasError('minlength')">
+                            Confirm Password must be atleast 10 character long.
+                        </mat-error>
+
+                        <mat-error *ngIf="basicInformation.get('confirmPassword')?.hasError('pattern')">
+                            Confirm Password must include atleast a capital letter, a number, and a special
+                            character
+                            (!@#$%^&*).
+                        </mat-error>
+
+                        <mat-error *ngIf="basicInformation.get('confirmPassword')?.hasError('passwordMismatch')">
+                            Passwords do not match.
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Security Question</mat-label>
+                        <mat-icon matPrefix class="icon-align">help_outline</mat-icon>
+                        <mat-select formControlName="securityQuestion">
+                            <mat-option *ngFor="let question of securityQuestions" [value]="question">
+                                {{question}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="basicInformation.get('securityQuestion')?.hasError('required')">
+                            Please select a security question.
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Answer</mat-label>
+                        <mat-icon matPrefix class="icon-align">verified</mat-icon>
+                        <input matInput [type]="answerInputType ? 'password' : 'text'" formControlName="securityAnswer">
+                        <button mat-icon-button matSuffix type='button' (click)=" answerInputType=!answerInputType"
+                            *ngIf="basicInformation.get('securityAnswer')?.value">
+                            <mat-icon>{{answerInputType ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                        <mat-error *ngIf="basicInformation.get('securityAnswer')?.hasError('required')">
+                            Answer is required.
+                        </mat-error>
+                        <mat-error *ngIf="basicInformation.get('securityAnswer')?.hasError('pattern')">
+                            Please enter valid value.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card class="card">
+            <mat-card-header>
+                <mat-card-title>Professinal Details</mat-card-title>
+            </mat-card-header>
+
+            <hr style="margin-bottom: 15px; color: black;">
+
+            <mat-card-content>
+                <div class="form-group" formGroupName="professionalInformation">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Qualification</mat-label>
+                        <mat-icon matPrefix class="icon-align">school</mat-icon>
+                        <input matInput type="text" formControlName="qualification">
+                        <mat-error
+                            *ngIf="professionalInformation.get('qualification')?.hasError('required')">Qualification
+                            is required.
+                        </mat-error>
+
+                        <mat-error *ngIf="professionalInformation.get('qualification')?.hasError('pattern')">
+                            Please enter valid Qualification value.
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>specialization</mat-label>
+                        <mat-icon matPrefix class="icon-align">psychology</mat-icon>
+                        <input matInput type="tel" formControlName="specialization">
+                        <mat-error *ngIf="professionalInformation.get('specialization')?.hasError('required')">
+                            Specialization is required. </mat-error>
+                        <mat-error *ngIf="professionalInformation.get('specialization')?.hasError('pattern')">
+                            Please enter valid Specialization value.
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Clinic Name</mat-label>
+                        <mat-icon matPrefix class="icon-align">local_hospital</mat-icon>
+                        <input matInput type="text" formControlName="clinicName">
+                        <mat-error *ngIf="professionalInformation.get('clinicName')?.hasError('required')">
+                            Clinic Name is required.
+                        </mat-error>
+
+                        <mat-error *ngIf="professionalInformation.get('clinicName')?.hasError('pattern')">
+                            Please enter valid Clinic Name.
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label><mat-icon class="icon-align" style="font-size: 150%;">location_on</mat-icon>Clinic
+                            Address</mat-label>
+                        <textarea matInput type="text" formControlName="clinicAddress" rows="5" cols="5"></textarea>
+                        <mat-error *ngIf="professionalInformation.get('clinicAddress')?.hasError('required')">
+                            Clinic Address is required.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </mat-card-content>
+
+            <div class="action-btns">
+                <div class="mr-5">
+                    <button mat-raised-button class="btn-success" type="submit"><mat-icon
+                            class="icon-align">how_to_register</mat-icon>Register</button>
+                </div>
+                <div>
+                    <button mat-raised-button color="primary" type="button" (click)="goBack()">
+                        <mat-icon class="icon-align">arrow_left</mat-icon>Already have an account? Login
+                    </button>
+                </div>
+            </div>
+        </mat-card>
+    </form>
+</div>

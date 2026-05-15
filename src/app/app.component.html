@@ -1,0 +1,10 @@
+<mat-sidenav-container class="app-container">
+    <mat-sidenav #snav [mode]="mode" opened class="container">
+        <app-sidebar></app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+        <router-outlet></router-outlet>
+    </mat-sidenav-content>
+
+</mat-sidenav-container>
