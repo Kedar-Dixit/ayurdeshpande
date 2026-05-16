@@ -16,7 +16,7 @@ export class AuthGuard implements CanActivate, CanLoad {
       let loggedInUserToken: any = localStorage.getItem('loggedInUserToken');
       loggedInUserToken = JSON.parse(atob(loggedInUserToken));
       if (loggedInUserToken.isUserLoggedin) {
-        this.AuthServiceService.SetLoggedInUserStatus(loggedInUserToken.isUserLoggedin);
+        this.AuthServiceService.SetLoggedInUserStatus({ username: loggedInUserToken.email, userLoginStatus: loggedInUserToken.isUserLoggedin });
         return true;
       } else {
         this.Router.navigate(['/auth/login']);
@@ -34,7 +34,7 @@ export class AuthGuard implements CanActivate, CanLoad {
   //     let loggedInUserToken = this.AuthServiceService.GetLoggedInUserTokenLocalStorage();
   //     this.AuthServiceService.getLoggedInUser(loggedInUserToken.username, loggedInUserToken.uniqueId).subscribe((data: any) => {
   //       if (data.isUserAuthenticated) {
-  // this.AuthServiceService.SetLoggedInUserStatus(data.isUserAuthenticated);
+  // this.AuthServiceService.SetLoggedInUserStatus({userLoginStatus:data.isUserAuthenticated, username:loggedInUserToken.username});
   //         return true;
   //       } else {
   //         localStorage.removeItem('loggedInUserToken');

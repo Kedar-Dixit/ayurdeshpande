@@ -24,6 +24,7 @@ export class LoginComponent implements OnInit {
     if (loginForm.valid) {
       this.AuthServiceService.signIn();
       let userData = { ...loginForm.value, isUserLoggedin: this.AuthServiceService.isUserLoggedIn };
+      console.log(userData);
       let encodedString = btoa(JSON.stringify(userData))
       localStorage.setItem('loggedInUserToken', encodedString);
       // this.Router.navigate(['/main/dashboard']);

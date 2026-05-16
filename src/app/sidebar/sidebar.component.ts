@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { AuthServiceService } from 'src/auth/auth-service/auth-service.service';
+import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
   selector: 'app-sidebar',
@@ -8,13 +7,9 @@ import { AuthServiceService } from 'src/auth/auth-service/auth-service.service';
 })
 export class SidebarComponent implements OnInit {
   loggedInUserToken: any;
-  loggedIn: boolean = false;
+  @Input() loggedIn: boolean = false;
 
-  constructor(private AuthService: AuthServiceService) { }
+  constructor() { }
 
-  ngOnInit(): void {
-    this.AuthService.userLoggedInStatus.subscribe((val: boolean) => {
-      this.loggedIn = val;
-    })
-  }
+  ngOnInit(): void { }
 }

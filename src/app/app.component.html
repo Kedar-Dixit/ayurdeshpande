@@ -1,6 +1,7 @@
+<app-header *ngIf="loggedIn" [loggedInUsername]="loggedInUsername"></app-header>
 <mat-sidenav-container class="app-container">
     <mat-sidenav #snav [mode]="mode" opened class="container">
-        <app-sidebar></app-sidebar>
+        <app-sidebar [loggedIn]="loggedIn"></app-sidebar>
     </mat-sidenav>
 
     <mat-sidenav-content>
