@@ -5,6 +5,8 @@ import { PatientListComponent } from './patient/patient-list/patient-list.compon
 import { AddEditPatientComponent } from './patient/add-edit-patient/add-edit-patient.component';
 import { MainRoutingModule } from './main-routing.module';
 import { MainComponent } from './main.component';
+import { FooterComponent } from '../layout/footer/footer.component';
+import { MatIconModule } from '@angular/material/icon';
 
 
 
@@ -13,11 +15,13 @@ import { MainComponent } from './main.component';
     DashboardComponent,
     PatientListComponent,
     AddEditPatientComponent,
-    MainComponent
+    MainComponent,
+    FooterComponent
   ],
   imports: [
     CommonModule,
-    MainRoutingModule
+    MainRoutingModule,
+    MatIconModule
   ]
 })
 export class MainModule { }

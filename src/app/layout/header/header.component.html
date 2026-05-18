@@ -6,9 +6,8 @@
 
   <div class="user-pill-container">
     <div class="user-profile">
-      <!-- <img src="assets/images/doctor-avatar.png" alt="Doctor Profile" class="avatar-img"> -->
-      <mat-icon>account_circle</mat-icon> {{loggedInUsername}}
-      <span class="user-name"></span>
+      <mat-icon>account_circle</mat-icon>
+      <span class="user-name">{{loggedInUsername}}</span>
     </div>
 
     <button type="button" mat-flat-button class="logout-btn" (click)="logout()">

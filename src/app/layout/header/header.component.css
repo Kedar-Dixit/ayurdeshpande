@@ -1,21 +1,15 @@
-/* --- HEADER CONTAINER --- */
 .app-header {
   display: flex;
   align-items: center;
-  justify-content: space-between; /* Pushes logo left, user pill right */
-  
-  /* Background color & texture mimicking your image */
+  justify-content: space-between;
   background-color: #f5f1e9; 
   border-bottom: 2px solid #e1dacf;
-  
-  /* Sizing and layout */
   height: 80px;
   padding: 0 24px;
   box-sizing: border-box;
   width: 100%;
 }
 
-/* --- LEFT SIDE: LOGO & BRANDING --- */
 .logo-container {
   display: flex;
   align-items: center;
@@ -23,46 +17,18 @@
 }
 
 .logo-img {
-  height: 55px; /* Adjust based on your asset's aspect ratio */
+  height: 55px;
   width: auto;
   object-fit: contain;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.clinic-name {
-  font-family: 'Roboto', sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: #3b5238; /* Nature green tone from your logo */
-  margin: 0;
-  letter-spacing: 1px;
-  line-height: 1;
-}
-
-.clinic-subtext {
-  font-family: 'Georgia', serif; /* Gives it that elegant, traditional look */
-  font-size: 14px;
-  font-weight: 500;
-  color: #8c6d3b; /* Warm earthy gold/brown from your image text */
-  margin: 4px 0 0 0;
-  line-height: 1;
-}
-
-/* --- RIGHT SIDE: USER PROFILE PILL (REFINED) --- */
 .user-pill-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
   
-  /* Adjusted color to match the subtle background highlight in the image */
   background-color: #eae5da; 
   border: 1px solid #d3ccbf;
-  /* border-bottom: 3px solid #bcaba0; */
   
   border-radius: 50px;
   padding: 4px 6px 4px 14px;
@@ -77,14 +43,6 @@
   min-width: 0;
 }
 
-.avatar-img {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
 .user-name {
   font-family: 'Roboto', sans-serif;
   font-weight: 600;
@@ -95,11 +53,11 @@
   text-overflow: ellipsis;
 }
 
-/* Angular Material Logout Button Customization */
 .logout-btn {
-  background-color: #466042 !important; /* Rich leaf-green color */
+  background-color: #466042 !important; 
   color: #ffffff !important;
   border-radius: 50px !important;
+  border-color: #466042;
   font-size: 13px;
   font-weight: 500;
   line-height: 32px;

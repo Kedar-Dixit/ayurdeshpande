@@ -11,7 +11,7 @@ import { AuthServiceService } from '../auth-service/auth-service.service';
 export class LoginComponent implements OnInit {
   hide: boolean = true;
   loginMode: string = 'email';
-  loginFormModel: { email: string, password: any, tel: any } = { email: '', password: '', tel: '' };
+  loginFormModel: { email: string, password: any, tel: any } = { email: 'kedardixit07.kd@gmail.com', password: 'India@7667', tel: '8788071670' };
   modeChanged: boolean | Boolean = false;
   @ViewChild('emailortel', { read: NgModel }) inputModel!: NgModel;
 

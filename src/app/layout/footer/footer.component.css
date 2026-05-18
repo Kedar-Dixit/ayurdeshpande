@@ -1,0 +1,27 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 80px; 
+  border-top: 2px solid #e1dacf; 
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f1e9; 
+  width: 100%;
+}
+
+.footer-text-wrapper {
+  display: flex;    
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #666666;
+}
+
+.copyright-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;          
+  color: #666666;          
+}
